@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cueup-backend
+    env: docker
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cueup-postgres
+          property: connectionString
+databases:
+  - name: cueup-postgres
+    databaseName: cueup
+    user: cueup_user
